@@ -71,8 +71,11 @@ document.querySelectorAll('.vplay').forEach(function(b){b.onclick=function(){var
 f.src=v.dataset.embed;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='คลิปรีวิว';v.innerHTML='';v.appendChild(f)}});
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.cp-copy');if(!b)return;var c=b.dataset.code;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).catch(function(){var t=document.createElement('textarea');t.value=c;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove()});b.classList.add('ok');b.querySelector('i').textContent='คัดลอกแล้ว ✓';setTimeout(function(){b.classList.remove('ok');b.querySelector('i').textContent='คัดลอก'},2000);if(typeof gtag=='function')gtag('event','coupon_copy',{code:c,page_path_slug:location.pathname})});
 document.addEventListener('click',function(ev){var f=ev.target.closest&&ev.target.closest('.chatfab');if(f&&typeof gtag=='function')gtag('event','chat_click',{page_path_slug:document.body.dataset.page||location.pathname})},true);
-document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[rel~="sponsored"]');if(!a||typeof gtag!='function')return;
-var c=a.closest('.product,.pick,.pcard,.side,.tc-item,.bcmp,.dlg,.gocard,.cpg-c'),n=c&&c.querySelector('h3,b');
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[rel~="sponsored"],a.cpg-go,a.cp-go');if(!a||typeof gtag!='function')return;
+var k=a.closest('.cpg-c,.cp');if(k){var cd=k.querySelector('.cpg-copy,.cp-copy'),q=function(s){var z=k.querySelector(s);return z?z.textContent.trim():''};
+gtag('event','affiliate_click',{link_url:a.href,platform:/lazada/.test(a.href)?'lazada':/bigc/.test(a.href)?'bigc':/thaimart/.test(a.href)?'thaimart':'shopee',section:document.body.dataset.sec||'',
+page_path_slug:document.body.dataset.page||location.pathname,product_name:((cd?cd.dataset.code+' ':'')+q('.cpg-l small,.cp-l small')+' '+q('.cpg-l b,.cp-l b')+' '+q('.cpg-l span')).replace(/\s+/g,' ').trim().slice(0,100),placement:'coupon'});return}
+var c=a.closest('.product,.pick,.pcard,.side,.tc-item,.bcmp,.dlg,.gocard'),n=c&&c.querySelector('h3,b');
 gtag('event','affiliate_click',{link_url:a.href,platform:/lazada/.test(a.href)?'lazada':/bigc/.test(a.href)?'bigc':/thaimart/.test(a.href)?'thaimart':'shopee',section:document.body.dataset.sec||'',
 page_path_slug:document.body.dataset.page||'',product_name:n?n.textContent.trim().slice(0,100):'',placement:c?c.className.split(' ')[0]:'article'})},true);
 var mb=document.getElementById('mbuy'),closed=false,pk=document.querySelector('.picks'),pr=document.getElementById('products');
@@ -90,4 +93,7 @@ var m=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=scrollY/m;
 fl.forEach(function(el,i){var st=i*.2,v=p>=st&&p<=st+.35;el.classList.toggle('show',v);
 var l=Math.max(0,Math.min(1,(p-st)/.35));el.style.setProperty('--dx',((i%2?-1:1)*14*l)+'px');el.style.setProperty('--dy',(-18*l)+'px')})}
 addEventListener('scroll',sc,{passive:true});sc()})()</script>
+<script>(function(){var d=new Date(Date.now()+252e5).toISOString().slice(0,10);
+document.querySelectorAll('.promo-bar[data-pe]').forEach(function(x){x.hidden=!((!x.dataset.ps||x.dataset.ps<=d)&&d<=x.dataset.pe)});
+document.querySelectorAll('.pcount[data-pday]').forEach(function(x){var n=Math.round((Date.parse(x.dataset.pday)-Date.parse(d))/864e5);x.textContent=n>0?'อีก '+n+' วัน':(d<=x.dataset.pe?'กำลังจัดโปร':'ใช้ซ้ำได้ทุกปี')})})()</script><style>.promo-bar[hidden]{display:none!important}</style>
 </body></html>
